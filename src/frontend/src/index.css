@@ -1,0 +1,322 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --font-display: "Space Grotesk", sans-serif;
+    --font-body: "General Sans", sans-serif;
+    --font-mono: "Geist Mono", monospace;
+    --radius: 0.5rem;
+
+    --background: 0.12 0 0;
+    --foreground: 0.92 0.01 260;
+    --card: 0.15 0.01 260;
+    --card-foreground: 0.92 0.01 260;
+    --popover: 0.18 0.015 260;
+    --popover-foreground: 0.92 0.01 260;
+
+    --primary: 0.68 0.15 70;
+    --primary-foreground: 0.12 0 0;
+
+    --secondary: 0.2 0.01 260;
+    --secondary-foreground: 0.88 0.01 260;
+    --muted: 0.2 0.01 260;
+    --muted-foreground: 0.55 0.005 260;
+
+    --accent: 0.92 0.01 260;
+    --accent-foreground: 0.12 0 0;
+
+    --destructive: 0.65 0.2 25;
+    --destructive-foreground: 0.92 0 0;
+
+    --border: 0.22 0.01 260;
+    --input: 0.22 0.01 260;
+    --ring: 0.68 0.15 70;
+
+    --chart-1: 0.68 0.15 70;
+    --chart-2: 0.55 0.18 150;
+    --chart-3: 0.75 0.18 140;
+    --chart-4: 0.52 0.16 80;
+    --chart-5: 0.65 0.2 25;
+
+    --sidebar: 0.15 0 0;
+    --sidebar-foreground: 0.92 0.01 260;
+    --sidebar-primary: 0.68 0.15 70;
+    --sidebar-primary-foreground: 0.12 0 0;
+    --sidebar-accent: 0.2 0.01 260;
+    --sidebar-accent-foreground: 0.88 0.01 260;
+    --sidebar-border: 0.22 0.01 260;
+    --sidebar-ring: 0.68 0.15 70;
+
+    --zone-recovery: 0.6 0.12 240;
+    --zone-aerobic: 0.5 0.18 150;
+    --zone-threshold: 0.68 0.15 70;
+    --zone-vo2: 0.58 0.2 30;
+    --zone-max: 0.5 0.22 20;
+    --heatmap-cold: 0.48 0.15 240;
+    --heatmap-warm: 0.65 0.18 50;
+    --heatmap-hot: 0.55 0.22 30;
+    --risk-low: 0.72 0.12 140;
+    --risk-medium: 0.65 0.18 60;
+    --risk-critical: 0.48 0.2 20;
+
+    --skeleton-joint: 0.78 0.2 70;
+    --skeleton-limb: 0.92 0.01 260;
+    --skeleton-limb-bg: 0.92 0.01 260 / 0.3;
+    --bracket-line: 0.22 0.01 260;
+    --bracket-seed: 0.68 0.15 70;
+    --tempo-ideal: 0.72 0.12 140;
+    --tempo-acceptable: 0.65 0.18 60;
+    --tempo-needs-work: 0.48 0.2 20;
+  }
+
+  .dark {
+    --background: 0.12 0 0;
+    --foreground: 0.92 0.01 260;
+    --card: 0.15 0.01 260;
+    --card-foreground: 0.92 0.01 260;
+    --popover: 0.18 0.015 260;
+    --popover-foreground: 0.92 0.01 260;
+
+    --primary: 0.68 0.15 70;
+    --primary-foreground: 0.12 0 0;
+
+    --secondary: 0.2 0.01 260;
+    --secondary-foreground: 0.88 0.01 260;
+    --muted: 0.2 0.01 260;
+    --muted-foreground: 0.55 0.005 260;
+
+    --accent: 0.92 0.01 260;
+    --accent-foreground: 0.12 0 0;
+
+    --destructive: 0.65 0.2 25;
+    --destructive-foreground: 0.92 0 0;
+
+    --border: 0.22 0.01 260;
+    --input: 0.22 0.01 260;
+    --ring: 0.68 0.15 70;
+
+    --chart-1: 0.68 0.15 70;
+    --chart-2: 0.55 0.18 150;
+    --chart-3: 0.75 0.18 140;
+    --chart-4: 0.52 0.16 80;
+    --chart-5: 0.65 0.2 25;
+
+    --sidebar: 0.15 0 0;
+    --sidebar-foreground: 0.92 0.01 260;
+    --sidebar-primary: 0.68 0.15 70;
+    --sidebar-primary-foreground: 0.12 0 0;
+    --sidebar-accent: 0.2 0.01 260;
+    --sidebar-accent-foreground: 0.88 0.01 260;
+    --sidebar-border: 0.22 0.01 260;
+    --sidebar-ring: 0.68 0.15 70;
+
+    --zone-recovery: 0.6 0.12 240;
+    --zone-aerobic: 0.5 0.18 150;
+    --zone-threshold: 0.68 0.15 70;
+    --zone-vo2: 0.58 0.2 30;
+    --zone-max: 0.5 0.22 20;
+    --heatmap-cold: 0.48 0.15 240;
+    --heatmap-warm: 0.65 0.18 50;
+    --heatmap-hot: 0.55 0.22 30;
+    --risk-low: 0.72 0.12 140;
+    --risk-medium: 0.65 0.18 60;
+    --risk-critical: 0.48 0.2 20;
+
+    --skeleton-joint: 0.78 0.2 70;
+    --skeleton-limb: 0.92 0.01 260;
+    --skeleton-limb-bg: 0.92 0.01 260 / 0.3;
+    --bracket-line: 0.22 0.01 260;
+    --bracket-seed: 0.68 0.15 70;
+    --tempo-ideal: 0.72 0.12 140;
+    --tempo-acceptable: 0.65 0.18 60;
+    --tempo-needs-work: 0.48 0.2 20;
+  }
+
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+}
+
+@layer utilities {
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .skeleton-joint {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background-color: oklch(var(--skeleton-joint));
+    box-shadow: 0 0 8px oklch(var(--skeleton-joint) / 0.6);
+  }
+
+  .skeleton-limb {
+    stroke: oklch(var(--skeleton-limb));
+    stroke-width: 1.5;
+    opacity: 0.8;
+  }
+
+  .bracket-line {
+    stroke: oklch(var(--bracket-line));
+    stroke-width: 2;
+    opacity: 0.5;
+  }
+
+  .bracket-seed-badge {
+    background-color: oklch(var(--bracket-seed));
+    color: oklch(var(--primary-foreground));
+    font-weight: 700;
+    font-size: 0.75rem;
+    padding: 4px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+
+  .tempo-zone-ideal {
+    background-color: oklch(var(--tempo-ideal));
+    opacity: 0.85;
+  }
+
+  .tempo-zone-acceptable {
+    background-color: oklch(var(--tempo-acceptable));
+    opacity: 0.85;
+  }
+
+  .tempo-zone-needs-work {
+    background-color: oklch(var(--tempo-needs-work));
+    opacity: 0.85;
+  }
+}
+
+@font-face {
+  font-family: "Space Grotesk";
+  src: url("/assets/fonts/SpaceGrotesk.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "General Sans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geist Mono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-display: swap;
+}
+
+@layer utilities {
+  .shadow-luxury {
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .shadow-elevated {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  .shadow-subtle {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  }
+
+  .shadow-glow {
+    box-shadow: 0 0 24px rgba(210, 180, 140, 0.15), 0 0 12px
+      rgba(210, 180, 140, 0.08);
+  }
+
+  .text-display-lg {
+    font-size: 3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+  }
+
+  .text-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: oklch(var(--muted-foreground));
+  }
+
+  .text-metric {
+    font-size: 2.25rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    font-family: var(--font-display);
+    color: oklch(var(--primary));
+  }
+
+  .card-premium {
+    background-color: oklch(var(--card));
+    border: 1px solid oklch(var(--border));
+    border-radius: calc(var(--radius) + 2px);
+    padding: 1.5rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  }
+
+  .transition-smooth {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .transition-fast {
+    transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+}
+
+.text-zone-label {
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: oklch(var(--muted-foreground));
+}
+
+.zone-recovery {
+  color: oklch(var(--zone-recovery));
+}
+
+.zone-vo2 {
+  color: oklch(var(--zone-vo2));
+}
+
+.zone-max {
+  color: oklch(var(--zone-max));
+}
+
+.heatmap-hot {
+  color: oklch(var(--heatmap-hot));
+}
+
+.risk-critical {
+  color: oklch(var(--risk-critical));
+}
+
+.risk-medium {
+  color: oklch(var(--risk-medium));
+}
+
+@keyframes waveform-bar {
+  0% {
+    transform: scaleY(0.35);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}

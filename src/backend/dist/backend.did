@@ -1,0 +1,598 @@
+type http_request_result = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type http_header = 
+ record {
+   name: text;
+   value: text;
+ };
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type ZoneRecord = 
+ record {
+   effortScore: nat;
+   strokeId: text;
+   timestamp: Timestamp;
+   zone: IntensityZone;
+ };
+type UserRole = 
+ variant {
+   admin;
+   guest;
+   user;
+ };
+type UserId = principal;
+type UpdateTournamentRequest = 
+ record {
+   checklistItems: opt vec ChecklistItem;
+   drawSize: opt int;
+   id: nat;
+   location: opt text;
+   name: opt text;
+   result: opt TournamentResult;
+   status: opt TournamentStatus;
+   targetRanking: opt int;
+   tournamentDate: opt int;
+ };
+type UpdateMatchSessionRequest = 
+ record {
+   averageRallyDuration: opt nat;
+   currentScore: opt CurrentScore;
+   id: MatchSessionId;
+   matchNotes: opt text;
+   rallyCount: opt nat;
+   sets: opt vec Set;
+ };
+type UpdateChecklistItemRequest = 
+ record {
+   completed: bool;
+   itemId: nat;
+   tournamentId: nat;
+ };
+type TransformationOutput = 
+ record {
+   body: blob;
+   headers: vec http_header;
+   status: nat;
+ };
+type TransformationInput = 
+ record {
+   context: blob;
+   response: http_request_result;
+ };
+type TournamentStatus = 
+ variant {
+   Completed;
+   InProgress;
+   Upcoming;
+ };
+type TournamentResult = 
+ record {
+   opponentName: text;
+   performanceRating: int;
+   score: text;
+ };
+type Tournament = 
+ record {
+   checklistItems: vec ChecklistItem;
+   drawSize: int;
+   id: nat;
+   location: text;
+   name: text;
+   result: opt TournamentResult;
+   status: TournamentStatus;
+   targetRanking: int;
+   tournamentDate: int;
+   userId: principal;
+ };
+type Timestamp = int;
+type TempoZone = 
+ variant {
+   acceptable;
+   needs_work;
+   optimal;
+ };
+type TempoStats = 
+ record {
+   avgConsistencyScore: nat;
+   bestBpm: nat;
+   currentStreakDays: nat;
+   totalSessions: nat;
+ };
+type TempoSnapshot = 
+ record {
+   bpm: nat;
+   coachingCue: text;
+   consistencyScore: nat;
+   createdAt: int;
+   id: text;
+   playerId: principal;
+   sessionDate: int;
+   strokeType: text;
+   tempoZone: TempoZone;
+ };
+type TacticRec = 
+ record {
+   effectivenessScore: nat;
+   "text": text;
+ };
+type SubmitServeSpeedRequest = record {videoBlob: ExternalBlob;};
+type SubmitAnalysisRequest = 
+ record {
+   strokeType: StrokeType;
+   videoBlob: ExternalBlob;
+ };
+type StrokeType = 
+ variant {
+   backhand;
+   forehand;
+   serve;
+   volley;
+ };
+type StrokeHint = 
+ variant {
+   backhand;
+   forehand;
+   overhead;
+   serve;
+   volley;
+ };
+type StrokeAnalysis = 
+ record {
+   createdAt: int;
+   id: nat;
+   improvementTips: vec text;
+   overallScore: opt nat;
+   playerId: principal;
+   scores: opt MetricScores;
+   status: AnalysisStatus;
+   strokeType: StrokeType;
+   videoBlob: ExternalBlob;
+ };
+type StatsOverlay = 
+ record {
+   overallScore: opt nat;
+   speed: opt nat;
+   technique: opt text;
+ };
+type SkillLevel = 
+ variant {
+   advanced;
+   beginner;
+   intermediate;
+   professional;
+ };
+type ShotPatternRecord = 
+ record {
+   position: CourtPosition;
+   strokeType: text;
+   underPressure: bool;
+   wasWinner: bool;
+ };
+type Set = 
+ record {
+   opponentGames: nat;
+   playerGames: nat;
+   tiebreak: opt bool;
+   winner: MatchPointWinner;
+ };
+type ServeType = 
+ variant {
+   flat;
+   kick;
+   slice;
+ };
+type ServeSpeedResult = 
+ record {
+   confidence: nat;
+   estimatedSpeedKph: nat;
+   estimatedSpeedMph: nat;
+   id: ServeSpeedId;
+   placementZone: PlacementZone;
+   playerId: UserId;
+   proComparison: ProSpeedComparison;
+   serveType: ServeType;
+   spinRpm: opt nat;
+   timestamp: Timestamp;
+   videoBlob: ExternalBlob;
+ };
+type ServeSpeedId = nat;
+type SaveOpponentProfileRequest = 
+ record {
+   detectedWeaknesses: vec text;
+   id: opt nat;
+   movementTendencies: vec text;
+   name: text;
+   tacticalRecommendations: vec TacticRec;
+   videoUrl: opt text;
+ };
+type RiskLevel = 
+ variant {
+   critical;
+   high;
+   low;
+   medium;
+ };
+type ReplayVaultStats = 
+ record {
+   avgDetectedScore: nat;
+   favoritesCount: nat;
+   totalClips: nat;
+ };
+type ProSpeedComparison = 
+ record {
+   proName: text;
+   speedMph: nat;
+ };
+type PlayerStats = 
+ record {
+   bestScorePerStrokeType:
+    vec record {
+          bestScore: nat;
+          strokeType: StrokeType;
+        };
+   currentStreakDays: nat;
+   totalAnalysesCount: nat;
+ };
+type PlayerProfile = 
+ record {
+   ageGroup: AgeGroup;
+   joinDate: int;
+   name: text;
+   skillLevel: SkillLevel;
+ };
+type PlacementZone = 
+ variant {
+   T;
+   body;
+   wide;
+ };
+type OpponentReport = 
+ record {
+   detectedWeaknesses: vec text;
+   movementTendencies: vec text;
+   opponentName: text;
+   scoutingSummary: text;
+   tacticalRecommendations: vec TacticRec;
+ };
+type OpponentProfile = 
+ record {
+   createdAt: int;
+   detectedWeaknesses: vec text;
+   id: nat;
+   movementTendencies: vec text;
+   name: text;
+   tacticalRecommendations: vec TacticRec;
+   updatedAt: int;
+   userId: principal;
+   videoUrl: opt text;
+ };
+type MetricScores = 
+ record {
+   balance: nat;
+   contactPoint: nat;
+   followThrough: nat;
+   footwork: nat;
+   rotation: nat;
+   timing: nat;
+   weightTransfer: nat;
+ };
+type MentalSession = 
+ record {
+   breathingExercise: BreathingExercise;
+   confidenceScore: int;
+   date: int;
+   durationSeconds: int;
+   id: nat;
+   notes: opt text;
+   userId: principal;
+ };
+type MatchStrokeType = 
+ variant {
+   backhand;
+   forehand;
+   overhead;
+   serve;
+   volley;
+ };
+type MatchStatus__1 = 
+ variant {
+   in_progress;
+   lost;
+   upcoming;
+   won;
+ };
+type MatchStatus = 
+ variant {
+   active;
+   completed;
+ };
+type MatchSessionId = nat;
+type MatchSession = 
+ record {
+   averageRallyDuration: opt nat;
+   currentScore: CurrentScore;
+   endTime: opt Timestamp;
+   id: MatchSessionId;
+   matchNotes: opt text;
+   playerId: UserId;
+   rallyCount: nat;
+   sets: vec Set;
+   startTime: Timestamp;
+   status: MatchStatus;
+   winner: opt MatchPointWinner;
+ };
+type MatchPointWinner = 
+ variant {
+   opponent;
+   player;
+ };
+type MatchPointType = 
+ variant {
+   ace;
+   double_fault;
+   fault;
+   forced_error;
+   unforced_error;
+   winner;
+ };
+type MatchPoint = 
+ record {
+   pointType: MatchPointType;
+   stroke: MatchStrokeType;
+   timestamp: Timestamp;
+   winner: MatchPointWinner;
+ };
+type IntensityZone = 
+ variant {
+   high;
+   low;
+   medium;
+   peak;
+ };
+type InjuryRiskRecord = 
+ record {
+   asymmetryPercent: float64;
+   baselineLoad: nat;
+   loadCount: nat;
+   riskLevel: RiskLevel;
+   zone: BodyZone;
+ };
+type HighlightClip = 
+ record {
+   analysisId: opt text;
+   createdAt: int;
+   detectedScore: nat;
+   durationMs: nat;
+   endFrame: nat;
+   id: text;
+   isFavorite: bool;
+   playerId: principal;
+   startFrame: nat;
+   statsOverlay: StatsOverlay;
+   strokeType: opt text;
+   thumbnailTag: text;
+   title: text;
+ };
+type GenerateScoutingReportRequest = 
+ record {
+   opponentName: text;
+   videoContext: vec StrokeHint;
+ };
+type FormTrend = 
+ variant {
+   declining;
+   rising;
+   steady;
+ };
+type FormSnapshot = 
+ record {
+   avgTechniqueScore: nat;
+   sessionId: text;
+   timestamp: Timestamp;
+ };
+type FormMomentum = 
+ record {
+   confidencePrediction: nat;
+   lastFiveSnapshots: vec FormSnapshot;
+   streakCount: nat;
+   trend: FormTrend;
+ };
+type ExternalBlob = blob;
+type CurrentScore = 
+ record {
+   currentSet: nat;
+   opponentGames: nat;
+   opponentPoints: nat;
+   playerGames: nat;
+   playerPoints: nat;
+ };
+type CreateTournamentRequest = 
+ record {
+   checklistItems: vec ChecklistItem;
+   drawSize: int;
+   location: text;
+   name: text;
+   targetRanking: int;
+   tournamentDate: int;
+ };
+type CreateMatchSessionRequest = record {matchNotes: opt text;};
+type CourtPosition = 
+ record {
+   x: float64;
+   y: float64;
+ };
+type ChecklistItem = 
+ record {
+   completed: bool;
+   id: nat;
+   "text": text;
+ };
+type BreathingExercise = 
+ variant {
+   BellyBreathing;
+   BoxBreathing;
+   FourSevenEight;
+ };
+type BracketStats = 
+ record {
+   avgPredictedWinProb: nat;
+   matchesLost: nat;
+   matchesWon: nat;
+   tournamentsEntered: nat;
+ };
+type BracketEntry = 
+ record {
+   createdAt: int;
+   id: text;
+   matchStatus: MatchStatus__1;
+   myCurrentFormScore: nat;
+   notes: opt text;
+   opponentName: text;
+   opponentScore: nat;
+   playerId: principal;
+   predictedWinProbability: nat;
+   round: text;
+   scheduledAt: opt int;
+   tournamentName: text;
+ };
+type BodyZone = 
+ variant {
+   ankle;
+   elbow;
+   knee;
+   shoulder;
+   wrist;
+ };
+type AnalysisStatus = 
+ variant {
+   complete;
+   failed;
+   pending;
+ };
+type AnalysisId = nat;
+type AgeGroup = 
+ variant {
+   adult;
+   u10;
+   u12;
+   u14;
+   u16;
+   u18;
+ };
+type AddMatchPointRequest = 
+ record {
+   point: MatchPoint;
+   sessionId: MatchSessionId;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  _initializeAccessControl: () -> ();
+  addMatchPoint: (req: AddMatchPointRequest) -> (opt MatchSession);
+  assignCallerUserRole: (user: principal, role: UserRole) -> ();
+  createMatchSession: (req: CreateMatchSessionRequest) -> (MatchSession);
+  createTournament: (req: CreateTournamentRequest) -> (Tournament);
+  deleteBracketEntry: (id: text) -> (variant {
+                                       err: text;
+                                       ok;
+                                     });
+  deleteHighlightClip: (id: text) -> (variant {
+                                        err: text;
+                                        ok;
+                                      });
+  deleteOpponentProfile: (id: nat) -> ();
+  deleteTournament: (id: nat) -> ();
+  endMatchSession: (id: MatchSessionId, winner: opt MatchPointWinner) ->
+   (opt MatchSession);
+  generateScoutingReport: (req: GenerateScoutingReportRequest) ->
+   (OpponentReport) query;
+  getBracketStats: () -> (BracketStats) query;
+  getCallerPlayerProfile: () -> (opt PlayerProfile) query;
+  getCallerUserProfile: () -> (opt PlayerProfile) query;
+  getCallerUserRole: () -> (UserRole) query;
+  getFormMomentum: () -> (FormMomentum) query;
+  getInjuryRisks: () -> (vec InjuryRiskRecord) query;
+  getIntensityZones: () -> (vec ZoneRecord) query;
+  getMatchSession: (id: MatchSessionId) -> (opt MatchSession) query;
+  getMyLatestMentalScore: () -> (opt int) query;
+  getMyPlayerStats: () -> (PlayerStats) query;
+  getOpponentProfile: (id: nat) -> (opt OpponentProfile) query;
+  getReplayVaultStats: () -> (ReplayVaultStats) query;
+  getServeSpeedResult: (id: ServeSpeedId) -> (opt ServeSpeedResult) query;
+  getShotPatterns: () -> (vec ShotPatternRecord) query;
+  getStrokeAnalysis: (id: AnalysisId) -> (opt StrokeAnalysis) query;
+  getTempoStats: () -> (TempoStats) query;
+  isCallerAdmin: () -> (bool) query;
+  listMyAnalyses: (strokeTypeFilter: opt StrokeType) ->
+   (vec StrokeAnalysis) query;
+  listMyBracketEntries: () -> (vec BracketEntry) query;
+  listMyHighlightClips: () -> (vec HighlightClip) query;
+  listMyMatchSessions: () -> (vec MatchSession) query;
+  listMyMentalSessions: () -> (vec MentalSession) query;
+  listMyOpponents: () -> (vec OpponentProfile) query;
+  listMyServeSpeedResults: () -> (vec ServeSpeedResult) query;
+  listMyTempoSnapshots: () -> (vec TempoSnapshot) query;
+  listMyTournaments: () -> (vec Tournament) query;
+  recordFormSnapshot: (sessionId: text, avgTechniqueScore: nat) -> ();
+  recordTempoSnapshot: (snapshot: TempoSnapshot) ->
+   (variant {
+      err: text;
+      ok: text;
+    });
+  saveBracketEntry: (entry: BracketEntry) -> (variant {
+                                                err: text;
+                                                ok: text;
+                                              });
+  saveCallerPlayerProfile: (profile: PlayerProfile) -> ();
+  saveCallerUserProfile: (profile: PlayerProfile) -> ();
+  saveHighlightClip: (clip: HighlightClip) -> (variant {
+                                                 err: text;
+                                                 ok: text;
+                                               });
+  saveMentalSession: (confidenceScore: int, breathingExercise:
+   BreathingExercise, notes: opt text, durationSeconds: int) ->
+   (MentalSession);
+  saveOpponentProfile: (req: SaveOpponentProfileRequest) -> (OpponentProfile);
+  storeIntensityZone: (strokeId: text, zone: IntensityZone, effortScore:
+   nat) -> ();
+  storeShotPattern: ("record": ShotPatternRecord) -> ();
+  submitServeSpeedAnalysis: (req: SubmitServeSpeedRequest) ->
+   (ServeSpeedResult);
+  submitStrokeAnalysis: (request: SubmitAnalysisRequest) -> (nat);
+  toggleFavoriteClip: (id: text) -> (variant {
+                                       err: text;
+                                       ok: bool;
+                                     });
+  transform: (input: TransformationInput) -> (TransformationOutput) query;
+  updateBracketEntryStatus: (id: text, status: text) ->
+   (variant {
+      err: text;
+      ok;
+    });
+  updateChecklistItem: (req: UpdateChecklistItemRequest) -> (Tournament);
+  updateInjuryRisk: (zone: BodyZone, currentLoad: nat) -> ();
+  updateMatchSession: (req: UpdateMatchSessionRequest) -> (opt MatchSession);
+  updateTournament: (req: UpdateTournamentRequest) -> (Tournament);
+}

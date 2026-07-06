@@ -1,0 +1,331 @@
+// Version: 1.0.0
+type AgeGroup__57583710 = {#adult; #u10; #u12; #u14; #u16; #u18};
+type AnalysisStatus__707486741 = {#complete; #failed; #pending};
+type BodyZone__205925490 = {#ankle; #elbow; #knee; #shoulder; #wrist};
+type BracketEntry__160130588 =
+  {
+    createdAt : Int;
+    id : Text;
+    matchStatus : MatchStatus__1011309259;
+    myCurrentFormScore : Nat;
+    notes : ?Text;
+    opponentName : Text;
+    opponentScore : Nat;
+    playerId : Principal;
+    predictedWinProbability : Nat;
+    round : Text;
+    scheduledAt : ?Int;
+    tournamentName : Text
+  };
+type BreathingExercise__992130639 =
+  {#BellyBreathing; #BoxBreathing; #FourSevenEight};
+type ChecklistItem__125161851 = {completed : Bool; id : Nat; text : Text};
+type CourtPosition__75522969 = {x : Float; y : Float};
+type CurrentScore__427017981 =
+  {
+    currentSet : Nat;
+    opponentGames : Nat;
+    opponentPoints : Nat;
+    playerGames : Nat;
+    playerPoints : Nat
+  };
+type Data__791452850<K, V> =
+  {var count : Nat__490723111; kvs : [var ?(K, V)]};
+type ExternalBlob__671167343 = Blob;
+type FormSnapshot__635559720 =
+  {
+    avgTechniqueScore : Nat;
+    sessionId : Text;
+    timestamp : Timestamp__301639476
+  };
+type HighlightClip__1006643145 =
+  {
+    analysisId : ?Text;
+    createdAt : Int;
+    detectedScore : Nat;
+    durationMs : Nat;
+    endFrame : Nat;
+    id : Text;
+    isFavorite : Bool;
+    playerId : Principal;
+    startFrame : Nat;
+    statsOverlay : StatsOverlay__945006765;
+    strokeType : ?Text;
+    thumbnailTag : Text;
+    title : Text
+  };
+type InjuryRiskRecord__175041702 =
+  {
+    asymmetryPercent : Float;
+    baselineLoad : Nat;
+    loadCount : Nat;
+    riskLevel : RiskLevel__427852538;
+    zone : BodyZone__205925490
+  };
+type IntensityZone__267648866 = {#high; #low; #medium; #peak};
+type Internal__8484328<K, V> =
+  {children : [var ?Node__46230540<K, V>]; data : Data__791452850<K, V>};
+type Leaf__809889148<K, V> = {data : Data__791452850<K, V>};
+type List__415060402<T> = List__790383201<T>;
+type List__790383201<T> =
+  {
+    var blockIndex : Nat__490723111;
+    var blocks : [var [var ?T]];
+    var elementIndex : Nat__490723111
+  };
+type Map__158565046<K, V> = Map__297112838<K, V>;
+type Map__297112838<K, V> =
+  {var root : Node__46230540<K, V>; var size : Nat__490723111};
+type Map__605269027<K, V> = Map__158565046<K, V>;
+type MatchPointWinner__31512831 = {#opponent; #player};
+type MatchSessionId__574624778 = Nat;
+type MatchSession__359960399 =
+  {
+    averageRallyDuration : ?Nat;
+    currentScore : CurrentScore__427017981;
+    endTime : ?Timestamp__301639476;
+    id : MatchSessionId__574624778;
+    matchNotes : ?Text;
+    playerId : UserId__158757552;
+    rallyCount : Nat;
+    sets : [Set__840033983];
+    startTime : Timestamp__301639476;
+    status : MatchStatus__1016817754;
+    winner : ?MatchPointWinner__31512831
+  };
+type MatchStatus__1011309259 = {#in_progress; #lost; #upcoming; #won};
+type MatchStatus__1016817754 = {#active; #completed};
+type MentalSession__951696846 =
+  {
+    breathingExercise : BreathingExercise__992130639;
+    confidenceScore : Int;
+    date : Int;
+    durationSeconds : Int;
+    id : Nat;
+    notes : ?Text;
+    userId : Principal
+  };
+type MetricScores__799004980 =
+  {
+    balance : Nat;
+    contactPoint : Nat;
+    followThrough : Nat;
+    footwork : Nat;
+    rotation : Nat;
+    timing : Nat;
+    weightTransfer : Nat
+  };
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__46230540<K, V> =
+  {#internal : Internal__8484328<K, V>; #leaf : Leaf__809889148<K, V>};
+type OpponentProfile__1009408 =
+  {
+    createdAt : Int;
+    detectedWeaknesses : [Text];
+    id : Nat;
+    movementTendencies : [Text];
+    name : Text;
+    tacticalRecommendations : [TacticRec__111693877];
+    updatedAt : Int;
+    userId : Principal;
+    videoUrl : ?Text
+  };
+type PlacementZone__791148135 = {#T; #body; #wide};
+type PlayerFormState__766890623 = {var snapshots : [FormSnapshot__635559720]};
+type PlayerInjuryState__751634522 =
+  {var risks : [InjuryRiskRecord__175041702]};
+type PlayerIntensityState__116900922 = {var zones : [ZoneRecord__706473307]};
+type PlayerProfile__272682912 =
+  {
+    ageGroup : AgeGroup__57583710;
+    joinDate : Int;
+    name : Text;
+    skillLevel : SkillLevel__46567970
+  };
+type PlayerShotPatternState__51965809 =
+  {var patterns : [ShotPatternRecord__945403600]};
+type ProSpeedComparison__226487394 = {proName : Text; speedMph : Nat};
+type RiskLevel__427852538 = {#critical; #high; #low; #medium};
+type ServeSpeedId__525282222 = Nat;
+type ServeSpeedResult__607486327 =
+  {
+    confidence : Nat;
+    estimatedSpeedKph : Nat;
+    estimatedSpeedMph : Nat;
+    id : ServeSpeedId__525282222;
+    placementZone : PlacementZone__791148135;
+    playerId : UserId__158757552;
+    proComparison : ProSpeedComparison__226487394;
+    serveType : ServeType__134754048;
+    spinRpm : ?Nat;
+    timestamp : Timestamp__301639476;
+    videoBlob : ExternalBlob__671167343
+  };
+type ServeType__134754048 = {#flat; #kick; #slice};
+type Set__840033983 =
+  {
+    opponentGames : Nat;
+    playerGames : Nat;
+    tiebreak : ?Bool;
+    winner : MatchPointWinner__31512831
+  };
+type ShotPatternRecord__945403600 =
+  {
+    position : CourtPosition__75522969;
+    strokeType : Text;
+    underPressure : Bool;
+    wasWinner : Bool
+  };
+type SkillLevel__46567970 =
+  {#advanced; #beginner; #intermediate; #professional};
+type StatsOverlay__945006765 =
+  {overallScore : ?Nat; speed : ?Nat; technique : ?Text};
+type StrokeAnalysis__991306300 =
+  {
+    createdAt : Int;
+    id : Nat;
+    improvementTips : [Text];
+    overallScore : ?Nat;
+    playerId : Principal;
+    scores : ?MetricScores__799004980;
+    status : AnalysisStatus__707486741;
+    strokeType : StrokeType__14775063;
+    videoBlob : ExternalBlob__671167343
+  };
+type StrokeType__14775063 = {#backhand; #forehand; #serve; #volley};
+type TacticRec__111693877 = {effectivenessScore : Nat; text : Text};
+type TempoSnapshot__428301465 =
+  {
+    bpm : Nat;
+    coachingCue : Text;
+    consistencyScore : Nat;
+    createdAt : Int;
+    id : Text;
+    playerId : Principal;
+    sessionDate : Int;
+    strokeType : Text;
+    tempoZone : TempoZone__240053657
+  };
+type TempoZone__240053657 = {#acceptable; #needs_work; #optimal};
+type Timestamp__301639476 = Int;
+type TournamentResult__922079215 =
+  {opponentName : Text; performanceRating : Int; score : Text};
+type TournamentStatus__62935982 = {#Completed; #InProgress; #Upcoming};
+type Tournament__797188792 =
+  {
+    checklistItems : [ChecklistItem__125161851];
+    drawSize : Int;
+    id : Nat;
+    location : Text;
+    name : Text;
+    result : ?TournamentResult__922079215;
+    status : TournamentStatus__62935982;
+    targetRanking : Int;
+    tournamentDate : Int;
+    userId : Principal
+  };
+type UserId__158757552 = Principal;
+type UserRole__1073662873 = {#admin; #guest; #user};
+type ZoneRecord__706473307 =
+  {
+    effortScore : Nat;
+    strokeId : Text;
+    timestamp : Timestamp__301639476;
+    zone : IntensityZone__267648866
+  };
+actor {
+  stable accessControlState :
+    {
+      var adminAssigned : Bool;
+      userRoles : Map__605269027<Principal, UserRole__1073662873>
+    };
+  stable analyses :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?StrokeAnalysis__991306300]];
+      var elementIndex : Nat__490723111
+    };
+  stable bracketEntries :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?BracketEntry__160130588]];
+      var elementIndex : Nat__490723111
+    };
+  stable formStore :
+    {
+      var root : Node__46230540<UserId__158757552, PlayerFormState__766890623>;
+      var size : Nat__490723111
+    };
+  stable highlightClips :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?HighlightClip__1006643145]];
+      var elementIndex : Nat__490723111
+    };
+  stable injuryStore :
+    {
+      var root :
+        Node__46230540<UserId__158757552, PlayerInjuryState__751634522>;
+      var size : Nat__490723111
+    };
+  stable intensityStore :
+    {
+      var root :
+        Node__46230540<UserId__158757552, PlayerIntensityState__116900922>;
+      var size : Nat__490723111
+    };
+  stable matchSessions :
+    {
+      var root :
+        Node__46230540<MatchSessionId__574624778, MatchSession__359960399>;
+      var size : Nat__490723111
+    };
+  stable matchState :
+    {var nextMatchSessionId : Nat; var nextServeSpeedId : Nat};
+  stable mentalSessions :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<MentalSession__951696846>>;
+      var size : Nat__490723111
+    };
+  stable mentalState : {var nextMentalSessionId : Nat};
+  stable opponents :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<OpponentProfile__1009408>>;
+      var size : Nat__490723111
+    };
+  stable playerProfiles :
+    {
+      var root : Node__46230540<UserId__158757552, PlayerProfile__272682912>;
+      var size : Nat__490723111
+    };
+  stable scoutingState : {var nextOpponentId : Nat};
+  stable serveSpeeds :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?ServeSpeedResult__607486327]];
+      var elementIndex : Nat__490723111
+    };
+  stable shotPatternStore :
+    {
+      var root :
+        Node__46230540<UserId__158757552, PlayerShotPatternState__51965809>;
+      var size : Nat__490723111
+    };
+  stable state : {var nextAnalysisId : Nat};
+  stable tempoSnapshots :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?TempoSnapshot__428301465]];
+      var elementIndex : Nat__490723111
+    };
+  stable tournamentState : {var nextTournamentId : Nat};
+  stable tournaments :
+    {
+      var root :
+        Node__46230540<Principal, List__415060402<Tournament__797188792>>;
+      var size : Nat__490723111
+    }
+};

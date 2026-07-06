@@ -1,0 +1,24 @@
+{
+  "overview": "AJ AI Coach is a premium AI-powered tennis training app with stroke analysis, pro comparisons, gamification, and advanced training analytics.",
+  "features": [
+    "AI stroke analysis with 7 biomechanics metrics and technique scoring",
+    "Pro comparison against 8 professional players",
+    "Replay Vault with AI highlight detection and skeleton overlay",
+    "Tournament Bracket Tracker with predictive win odds",
+    "Waveform Swing Tempo Analyzer with biofeedback coaching",
+    "Training intensity zones, injury risk alerts, and form momentum tracking",
+    "Gamification with XP, levels, badges, streaks, and leaderboards",
+    "Mental performance, opponent scouting, and weekly reports"
+  ],
+  "category": "sports-fitness",
+  "tags": [
+    "tennis",
+    "ai",
+    "sports",
+    "training",
+    "gamification",
+    "mobile",
+    "premium"
+  ],
+  "last_updated": "2026-05-27T11:02:35.226Z"
+}

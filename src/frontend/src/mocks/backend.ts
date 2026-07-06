@@ -1,0 +1,163 @@
+import type { backendInterface } from "../backend";
+import {
+  AgeGroup,
+  AnalysisStatus,
+  MatchPointType,
+  MatchPointWinner,
+  MatchStatus as BackendMatchStatus,
+  PlacementZone,
+  ServeType,
+  SkillLevel,
+  StrokeType,
+  UserRole,
+} from "../backend";
+
+const mockPrincipal: any = { toText: () => "aaaaa-aa" };
+
+const mockPlayerStats = {
+  currentStreakDays: BigInt(7),
+  totalAnalysesCount: BigInt(24),
+  bestScorePerStrokeType: [
+    { strokeType: StrokeType.forehand, bestScore: BigInt(88) },
+    { strokeType: StrokeType.serve, bestScore: BigInt(91) },
+    { strokeType: StrokeType.backhand, bestScore: BigInt(82) },
+    { strokeType: StrokeType.volley, bestScore: BigInt(76) },
+  ],
+};
+
+const mockPlayerProfile = {
+  name: "Alex Jordan",
+  skillLevel: SkillLevel.advanced,
+  ageGroup: AgeGroup.u18,
+  joinDate: BigInt(Date.now() * 1_000_000),
+};
+
+const mockVideoBlob: any = {
+  getBytes: async () => new Uint8Array(),
+  getDirectURL: () => "https://example.com/video.mp4",
+  withUploadProgress: function () { return this; },
+};
+
+const mockAnalysis = {
+  id: BigInt(1),
+  status: AnalysisStatus.complete,
+  overallScore: BigInt(87),
+  scores: {
+    rotation: BigInt(88),
+    timing: BigInt(85),
+    balance: BigInt(90),
+    weightTransfer: BigInt(84),
+    footwork: BigInt(87),
+    followThrough: BigInt(86),
+    contactPoint: BigInt(91),
+  },
+  improvementTips: [
+    "Excellent hip rotation — maintain this consistency",
+    "Consider shifting weight earlier in the loading phase",
+    "Follow-through arc is pro-level quality",
+  ],
+  playerId: mockPrincipal,
+  createdAt: BigInt(Date.now() * 1_000_000),
+  videoBlob: mockVideoBlob,
+  strokeType: StrokeType.forehand,
+};
+
+const mockMatchSession = {
+  id: BigInt(1),
+  startTime: BigInt(Date.now() * 1_000_000),
+  status: BackendMatchStatus.active,
+  playerId: mockPrincipal,
+  averageRallyDuration: BigInt(8),
+  sets: [],
+  rallyCount: BigInt(12),
+  matchNotes: "Training match",
+  currentScore: {
+    opponentPoints: BigInt(2),
+    opponentGames: BigInt(1),
+    playerGames: BigInt(2),
+    currentSet: BigInt(1),
+    playerPoints: BigInt(3),
+  },
+};
+
+const mockServeSpeedResult = {
+  id: BigInt(1),
+  spinRpm: BigInt(2400),
+  playerId: mockPrincipal,
+  estimatedSpeedKph: BigInt(193),
+  estimatedSpeedMph: BigInt(120),
+  serveType: ServeType.flat,
+  videoBlob: mockVideoBlob,
+  placementZone: PlacementZone.T,
+  timestamp: BigInt(Date.now() * 1_000_000),
+  proComparison: {
+    speedMph: BigInt(135),
+    proName: "Carlos Alcaraz",
+  },
+  confidence: BigInt(94),
+};
+
+export const mockBackend: backendInterface = {
+  _immutableObjectStorageBlobsAreLive: async (_hashes) => [],
+  _immutableObjectStorageBlobsToDelete: async () => [],
+  _immutableObjectStorageConfirmBlobDeletion: async () => undefined,
+  _immutableObjectStorageCreateCertificate: async () => ({ method: 'PUT', blob_hash: '' }),
+  _immutableObjectStorageRefillCashier: async () => ({ success: true, topped_up_amount: BigInt(0) }),
+  _immutableObjectStorageUpdateGatewayPrincipals: async () => undefined,
+  _initializeAccessControl: async () => undefined,
+  addMatchPoint: async () => mockMatchSession,
+  assignCallerUserRole: async () => undefined,
+  createMatchSession: async () => mockMatchSession,
+  endMatchSession: async () => mockMatchSession,
+  getCallerPlayerProfile: async () => mockPlayerProfile,
+  getCallerUserProfile: async () => mockPlayerProfile,
+  getCallerUserRole: async () => UserRole.user,
+  getMatchSession: async () => mockMatchSession,
+  getMyPlayerStats: async () => mockPlayerStats,
+  getServeSpeedResult: async () => mockServeSpeedResult,
+  getStrokeAnalysis: async () => mockAnalysis,
+  isCallerAdmin: async () => false,
+  listMyAnalyses: async () => [mockAnalysis],
+  listMyMatchSessions: async () => [mockMatchSession],
+  listMyServeSpeedResults: async () => [mockServeSpeedResult],
+  saveCallerPlayerProfile: async () => undefined,
+  saveCallerUserProfile: async () => undefined,
+  submitServeSpeedAnalysis: async () => mockServeSpeedResult,
+  submitStrokeAnalysis: async () => BigInt(1),
+  transform: async (input) => ({ status: BigInt(200), body: new Uint8Array(), headers: [] }),
+  updateMatchSession: async () => mockMatchSession,
+  createTournament: async () => ({} as any),
+  deleteTournament: async () => undefined,
+  updateTournament: async () => ({} as any),
+  updateChecklistItem: async () => ({} as any),
+  deleteOpponentProfile: async () => undefined,
+  generateScoutingReport: async () => ({ detectedWeaknesses: [], movementTendencies: [], tacticalRecommendations: [] } as any),
+  getMyLatestMentalScore: async () => [10] as any,
+  getOpponentProfile: async () => [] as any,
+  listMyMentalSessions: async () => [],
+  listMyTournaments: async () => [],
+  saveMentalSession: async () => ({} as any),
+  saveOpponentProfile: async () => ({} as any),
+  listMyOpponents: async () => [],
+  getIntensityZones: async () => [],
+  storeIntensityZone: async () => undefined,
+  getShotPatterns: async () => [],
+  storeShotPattern: async () => undefined,
+  getFormMomentum: async () => ({ trend: "steady" as any, lastFiveSnapshots: [], streakCount: BigInt(0), confidencePrediction: BigInt(72) }),
+  recordFormSnapshot: async () => undefined,
+  getInjuryRisks: async () => [],
+  updateInjuryRisk: async () => undefined,
+  saveHighlightClip: async () => ({ __kind__: "ok" as const, ok: "clip-1" }),
+  listMyHighlightClips: async () => [],
+  toggleFavoriteClip: async () => ({ __kind__: "ok" as const, ok: true }),
+  deleteHighlightClip: async () => ({ __kind__: "ok" as const, ok: null }),
+  getReplayVaultStats: async () => ({ totalClips: BigInt(0), favoritesCount: BigInt(0), avgDetectedScore: BigInt(0) }),
+  saveBracketEntry: async () => ({ __kind__: "ok" as const, ok: "bracket-1" }),
+  listMyBracketEntries: async () => [],
+  updateBracketEntryStatus: async () => ({ __kind__: "ok" as const, ok: null }),
+  deleteBracketEntry: async () => ({ __kind__: "ok" as const, ok: null }),
+  getBracketStats: async () => ({ tournamentsEntered: BigInt(0), matchesWon: BigInt(0), matchesLost: BigInt(0), avgPredictedWinProb: BigInt(0) }),
+  recordTempoSnapshot: async () => ({ __kind__: "ok" as const, ok: "snap-1" }),
+  listMyTempoSnapshots: async () => [],
+  getTempoStats: async () => ({ currentStreakDays: BigInt(0), avgConsistencyScore: BigInt(0), bestBpm: BigInt(0), totalSessions: BigInt(0) }),
+};
